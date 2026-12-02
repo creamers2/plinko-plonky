@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome Demo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #17150f; color: #f6e9bd; font-family: monospace; }
+    .card { width: min(90%, 560px); padding: 36px; text-align: center; background: #26220d; border: 6px solid #080907; outline: 4px solid #f5ce55; box-shadow: 10px 12px #080907; }
+    h1 { color: #70e5c4; font-size: clamp(22px, 5vw, 38px); text-shadow: 4px 4px #080907; }
+    p { font-size: 18px; line-height: 1.6; }
+    button { padding: 14px 20px; border: 4px solid #080907; outline: 2px solid #f5ce55; background: #392d12; color: #f5ce55; font: bold 14px monospace; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>WELCOME, PLAYER!</h1>
+    <p>This is a sample game page. Replace this file with your own HTML game, or add another game to the GameHub list.</p>
+    <p id="score">Stars collected: 0</p>
+    <button id="star">COLLECT A STAR ★</button>
+  </main>
+  <script>
+    let stars = 0;
+    document.getElementById('star').addEventListener('click', () => {
+      stars++;
+      document.getElementById('score').textContent = `Stars collected: ${stars}`;
+    });
+  </script>
+</body>
+</html>
