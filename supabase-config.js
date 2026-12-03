@@ -6,6 +6,6 @@
   NEVER put a Supabase secret key or service_role key in this file.
 */
 window.GAMEHUB_SUPABASE_CONFIG = {
-  url: "https://supabase.com/dashboard/project/vwqanmekkfmfwgqwobkl/",
+  url: "https://vwqanmekkfmfwgqwobkl.supabase.co",
   publishableKey: "sb_publishable_1bc5DltsP4SSUqFXFYdNww_POA_FAB0"
 };
