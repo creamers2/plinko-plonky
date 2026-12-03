@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#17150d" />
+  <title>Plinko Plonky — Pixel Game Hub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-locked">
+  <section class="auth-screen" id="auth-screen" aria-labelledby="auth-title">
+    <div class="auth-card panel-frame">
+      <div class="auth-brand"><span class="brand-mark">P</span><span class="brand-text">PIXEL<span>ARCADE</span></span></div>
+      <p class="eyebrow">YOUR LITTLE CORNER OF THE INTERNET</p>
+      <h1 id="auth-title">WELCOME,<br><span>PLONKY PLAYER!</span></h1>
+      <p class="auth-intro">Sign in or make an account to enter the arcade.</p>
+
+      <div class="auth-tabs" role="tablist" aria-label="Account options">
+        <button class="pixel-button auth-tab active" id="auth-tab-signin" type="button" role="tab" aria-selected="true">SIGN IN</button>
+        <button class="pixel-button auth-tab berry" id="auth-tab-signup" type="button" role="tab" aria-selected="false">SIGN UP</button>
+      </div>
+
+      <form id="signin-form" class="auth-form">
+        <label for="signin-email">EMAIL ADDRESS</label>
+        <input id="signin-email" name="email" type="email" autocomplete="email" required placeholder="Your email address">
+        <label for="signin-password">PASSWORD</label>
+        <input id="signin-password" name="password" type="password" autocomplete="current-password" required placeholder="Your password">
+        <button class="pixel-button mint auth-submit" type="submit">ENTER THE ARCADE →</button>
+      </form>
+
+      <form id="signup-form" class="auth-form" hidden>
+        <label for="signup-username">CHOOSE A USERNAME</label>
+        <input id="signup-username" name="username" type="text" minlength="3" maxlength="20" autocomplete="username" pattern="[A-Za-z0-9_]{3,20}" required placeholder="3–20 letters, numbers or _">
+        <label for="signup-email">EMAIL ADDRESS</label>
+        <input id="signup-email" name="email" type="email" autocomplete="email" required placeholder="Your email address">
+        <label for="signup-password">CREATE A PASSWORD</label>
+        <input id="signup-password" name="password" type="password" minlength="8" autocomplete="new-password" required placeholder="At least 8 characters">
+        <label for="signup-confirm">CONFIRM PASSWORD</label>
+        <input id="signup-confirm" name="confirm" type="password" minlength="8" autocomplete="new-password" required placeholder="Type it again">
+        <button class="pixel-button mint auth-submit" type="submit">CREATE ACCOUNT →</button>
+      </form>
+
+      <p id="auth-message" class="auth-message" aria-live="polite">Please sign in to continue.</p>
+      <p class="auth-local-note">ACCOUNT MODE: Supabase securely manages sign-in. Your credits and unlocked games sync to your account.</p>
+    </div>
+  </section>
+
+  <div class="page-frame">
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Plinko Plonky home">
+        <span class="brand-mark">P</span>
+        <span class="brand-text">PIXEL<span>ARCADE</span></span>
+      </a>
+      <div class="header-right">
+        <div class="wallet" aria-live="polite">
+          <span class="coin-icon">◆</span>
+          <span id="header-credits">0</span>
+          <small>CREDITS</small>
+        </div>
+        <button class="sound-toggle pixel-button small-button" id="sound-toggle" type="button" aria-pressed="false">SOUND: OFF</button>
+        <div class="account-control">
+          <span class="account-name" id="active-username">PLAYER</span>
+          <button class="pixel-button small-button sign-out-button" id="sign-out" type="button">SIGN OUT</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="home">
+      <section class="welcome-section panel-frame">
+        <div class="welcome-copy">
+          <p class="eyebrow">WELCOME TO YOUR GAME CORNER</p>
+          <h1>PLAY A LITTLE.<br><span>EARN CREDITS.</span></h1>
+          <p class="welcome-description">Drop a plonky, collect credits, and unlock games for your library.</p>
+          <div class="welcome-tags">
+            <span>★ STARTER CREDITS INCLUDED</span>
+            <span>★ DAILY BONUS</span>
+            <span>★ NO REAL MONEY</span>
+          </div>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <div class="pixel-sun"></div>
+          <div class="pixel-star star-one">✦</div>
+          <div class="pixel-star star-two">✦</div>
+          <div class="pixel-diamond"></div>
+          <div class="welcome-art-label">PLONKY<br>TIME!</div>
+        </div>
+      </section>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="pixel-button nav-button mint" data-scroll="plinko" type="button">
+          <span class="button-icon">◆</span><span>DROP!!</span><span class="button-subtitle">PLAY PLINKO</span>
+        </button>
+        <button class="pixel-button nav-button berry" data-scroll="library" type="button">
+          <span class="button-icon">★</span><span>MY GAMES</span><span class="button-subtitle">GAME LIBRARY</span>
+        </button>
+        <button class="pixel-button nav-button orange wide" data-scroll="shop" type="button">
+          <span class="button-icon">◆</span><span>CREDITS</span><span class="button-subtitle">UNLOCK NEW GAMES</span>
+        </button>
+      </nav>
+
+      <section class="section-block" id="plinko">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE MINI-GAME</p>
+            <h2>PLINKO <span>PLONKY</span></h2>
+          </div>
+          <div class="section-note">Aim your drop • Each ball costs 5 credits</div>
+        </div>
+
+        <div class="plinko-layout">
+          <div class="plinko-machine panel-frame">
+            <div class="machine-topline">
+              <span>PLONKY DROP ZONE</span>
+              <span class="machine-live"><i></i> READY</span>
+            </div>
+            <canvas id="plinko-canvas" width="800" height="470" aria-label="Plinko board. Drop a ball and collect the credits shown in the landing slot."></canvas>
+            <div class="aim-controls">
+              <label for="aim-slider"><span>DROP POSITION</span><strong id="aim-readout">CENTER</strong></label>
+              <input id="aim-slider" type="range" min="120" max="680" step="1" value="400" aria-label="Choose where the plinko ball drops">
+              <p>Tap or click anywhere across the board to aim, or use the slider.</p>
+            </div>
+            <div class="plinko-controls">
+              <button id="drop-one" class="pixel-button mint action-button" type="button">DROP!!<small>1 BALL · 5 CREDITS</small></button>
+              <button id="drop-three" class="pixel-button berry action-button" type="button">ROLL!<small>3 BALLS · 15 CREDITS</small></button>
+            </div>
+            <button id="daily-bonus" class="pixel-button orange daily-bonus-button" type="button">DAILY BONUS +10 CREDITS</button>
+            <p id="plinko-status" class="plinko-status" aria-live="polite">Choose a drop position. Every plonky costs 5 credits.</p>
+          </div>
+
+          <aside class="plinko-info panel-frame">
+            <div class="info-diamond">◆</div>
+            <p class="eyebrow">HOW TO PLAY</p>
+            <h3>LET IT<br>BOUNCE!</h3>
+            <ol class="how-to-list">
+              <li><span>1</span> Tap the board or move the aim slider.</li>
+              <li><span>2</span> Spend 5 credits for one ball, or 15 for three.</li>
+              <li><span>3</span> Gravity pulls your plonky through the pegs.</li>
+              <li><span>4</span> The pocket payout goes into your wallet.</li>
+            </ol>
+            <div class="payout-key">
+              <p class="eyebrow">POSSIBLE REWARDS</p>
+              <div><span class="reward-chip low">0</span><span class="reward-chip">2</span><span class="reward-chip">4</span><span class="reward-chip">7</span><span class="reward-chip jackpot">12</span></div>
+              <small>Each ball costs 5 credits. Rewards are virtual points with no cash value.</small>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section-block" id="shop">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SPEND YOUR PLONKY POINTS</p>
+            <h2>THE <span>GAME SHOP</span></h2>
+          </div>
+          <div class="section-note">Unlock once, play whenever you like</div>
+        </div>
+        <div id="shop-grid" class="game-grid"></div>
+      </section>
+
+      <section class="section-block library-section" id="library">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR UNLOCKED COLLECTION</p>
+            <h2>MY <span>GAME LIBRARY</span></h2>
+          </div>
+          <span class="library-count" id="library-count">0 UNLOCKED</span>
+        </div>
+        <div id="library-grid" class="game-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>PIXEL ARCADE</span><span class="footer-diamond">◆</span><span>PLAY KIND. HAVE FUN.</span>
+      <p>Plinko Plonky uses free virtual credits only. No real-money purchases, prizes, or cash value.</p>
+    </footer>
+  </div>
+
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
